@@ -13,8 +13,6 @@
 
 <p align="center"><img src="docs/demo.webp" width="900" alt="Demo: each space shows its own tiles, a click opens a new tab, a dragged tab becomes a tile"></p>
 
-<p align="center"><img src="docs/sidebar.png" width="300" alt="Bookmark tiles in the Zen sidebar"></p>
-
 ## Why
 
 In Arc, Zen and similar browsers, what you pin at the top of the sidebar is a tab, not a bookmark. Open your mail from a pinned tab, follow a couple of links, and the mail is gone from that spot. In Zen the top icons are also shared by all spaces by default, so work tools sit next to personal ones.
