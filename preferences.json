@@ -1,0 +1,44 @@
+[
+  {
+    "property": "zen.bookmark-tiles.folder",
+    "label": "Bookmarks folder for tiles",
+    "type": "string",
+    "defaultValue": "Zen Tiles"
+  },
+  {
+    "property": "zen.bookmark-tiles.open-existing",
+    "label": "Switch to an already open tab with the same address",
+    "type": "checkbox",
+    "defaultValue": false
+  },
+  {
+    "property": "zen.bookmark-tiles.hide-essentials",
+    "label": "Hide the built-in Essentials",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "zen.bookmark-tiles.per-space",
+    "label": "Separate tiles for every space",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "zen.bookmark-tiles.ctrl-d-to-tiles",
+    "label": "Ctrl+D saves to tiles",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "zen.bookmark-tiles.gap",
+    "label": "Gap between tiles, px (0-24)",
+    "type": "string",
+    "defaultValue": "6"
+  },
+  {
+    "property": "zen.bookmark-tiles.lift",
+    "label": "Raise the space name, tiles and tabs, px (0-20)",
+    "type": "string",
+    "defaultValue": "6"
+  }
+]

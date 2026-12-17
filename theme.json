@@ -1,0 +1,17 @@
+{
+  "id": "zen-bookmark-tiles",
+  "name": "Zen Bookmark Tiles",
+  "description": "Real bookmarks as a grid of tiles at the top of the sidebar, a separate set for every space. A click opens a new tab.",
+  "version": "1.11.0",
+  "tags": ["sidebar", "bookmarks", "essentials"],
+  "style": {
+    "chrome": "bookmark-tiles.css"
+  },
+  "scripts": {
+    "bookmark-tiles.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  },
+  "preferences": "preferences.json",
+  "readme": "README.md"
+}

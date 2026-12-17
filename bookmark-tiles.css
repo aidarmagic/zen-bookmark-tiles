@@ -1,0 +1,177 @@
+/* Zen Bookmark Tiles: сетка плиток-закладок в боковой панели */
+
+/* Скрипт создаёт блок скрытым (inline display: none). Показывает его это
+   правило, поэтому при выключении мода в Sine блок пропадает сам. */
+#zen-bookmark-tiles {
+  display: block !important;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  padding-block: 4px 8px;
+  -moz-window-dragging: no-drag;
+
+  --zbt-size: 40px; /* высота плитки и её минимальная ширина */
+  --zbt-gap: 6px;
+  --zbt-radius: 12px;
+  --zbt-icon: 16px; /* как значок вкладки */
+  /* Сколько плиток в самом полном пространстве; задаёт скрипт. Пока не
+     задано, значение заведомо большое: плитки просто заполняют ширину. */
+  --zbt-cols: 99;
+  --zbt-bg: var(--zen-toolbar-element-bg, color-mix(in srgb, currentColor 7%, transparent));
+  --zbt-bg-hover: var(--zen-toolbar-element-bg-hover, color-mix(in srgb, currentColor 13%, transparent));
+  --zbt-accent: color-mix(in srgb, var(--zen-primary-color, AccentColor) 70%, transparent);
+  --zbt-accent-bg: color-mix(in srgb, var(--zen-primary-color, AccentColor) 22%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  #zen-bookmark-tiles {
+    --zbt-bg: var(--zen-toolbar-element-bg, color-mix(in srgb, currentColor 9%, transparent));
+    --zbt-bg-hover: var(--zen-toolbar-element-bg-hover, color-mix(in srgb, currentColor 16%, transparent));
+  }
+}
+
+/* Под заголовком пространства: элемент пространства шире панели на её
+   внутренние поля, возвращаем их, чтобы плитки стояли вровень с вкладками */
+zen-workspace > #zen-bookmark-tiles {
+  /* + 2px: такой же боковой отступ, как у вкладок в списке */
+  padding-inline: calc(var(--zen-toolbox-padding, 0px) + 2px);
+}
+
+/* Блок пространства (название, плитки, вкладки) поднимаем, чтобы строка
+   названия стояла вровень с верхним краем окна страницы. Величину задаёт
+   скрипт из настройки lift. */
+:root[zen-sidebar-expanded="true"] #zen-tabs-wrapper {
+  margin-top: calc(-1 * var(--zbt-lift, 0px));
+}
+
+/* Штатные Essentials прячем, пока включена настройка hide-essentials */
+:root[zen-bookmark-tiles-hide-essentials] #zen-essentials {
+  display: none !important;
+}
+
+/* Ширина плитки одинакова во всех пространствах: она считается по
+   пространству, где плиток больше всего (--zbt-cols). Если там их меньше,
+   чем помещается в ряд, ряд делится на столько плиток; иначе колонок
+   столько, сколько влезает при минимальной ширине. В пространствах, где
+   плиток меньше, ряд остаётся незаполненным справа. 0.5px страхует от
+   округления, из-за которого последняя колонка могла бы не поместиться. */
+#zen-bookmark-tiles .zbt-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        var(--zbt-size),
+        calc((100% - (var(--zbt-cols) - 1) * var(--zbt-gap)) / var(--zbt-cols) - 0.5px)
+      ),
+      1fr
+    )
+  );
+  gap: var(--zbt-gap);
+  /* Дальше прокрутка внутри блока */
+  max-height: min(45vh, 300px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+#zen-bookmark-tiles .zbt-tile {
+  /* Ширина заполняет ряд, высота постоянная */
+  height: var(--zbt-size);
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--zbt-radius);
+  background: var(--zbt-bg);
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color 0.15s ease;
+}
+
+#zen-bookmark-tiles .zbt-tile:hover {
+  background: var(--zbt-bg-hover);
+}
+
+/* Обводка только при переходе с клавиатуры, от клика мышью её нет */
+#zen-bookmark-tiles .zbt-tile:focus-visible {
+  outline: 2px solid var(--zbt-accent);
+  outline-offset: -2px;
+}
+
+#zen-bookmark-tiles .zbt-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--zbt-icon);
+  height: var(--zbt-icon);
+}
+
+#zen-bookmark-tiles .zbt-letter,
+#zen-bookmark-tiles .zbt-favicon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}
+
+#zen-bookmark-tiles .zbt-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+#zen-bookmark-tiles .zbt-favicon {
+  object-fit: contain;
+}
+
+/* Иконка загрузилась: буква-заглушка больше не нужна */
+#zen-bookmark-tiles .zbt-has-favicon .zbt-letter {
+  display: none;
+}
+
+#zen-bookmark-tiles .zbt-empty {
+  grid-column: 1 / -1;
+  padding: 10px 8px;
+  border-radius: var(--zbt-radius);
+  background: var(--zbt-bg);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* Перестановка плиток: перетаскиваемая бледнеет, на целевой видна
+   полоска с той стороны, куда встанет плитка */
+#zen-bookmark-tiles .zbt-tile[dragging] {
+  opacity: 0.4;
+}
+
+#zen-bookmark-tiles .zbt-tile[drop-before] {
+  box-shadow: inset 3px 0 0 var(--zbt-accent);
+}
+
+#zen-bookmark-tiles .zbt-tile[drop-after] {
+  box-shadow: inset -3px 0 0 var(--zbt-accent);
+}
+
+/* Над сеткой держат вкладку или ссылку: показываем, что сюда можно бросить */
+#zen-bookmark-tiles[drop-target] .zbt-grid {
+  border-radius: var(--zbt-radius);
+  outline: 2px dashed var(--zbt-accent);
+  outline-offset: -2px;
+  background: var(--zbt-accent-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #zen-bookmark-tiles .zbt-tile {
+    transition: none;
+  }
+}
