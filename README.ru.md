@@ -11,6 +11,8 @@
 
 <p align="center"><a href="README.md">English version</a></p>
 
+<p align="center"><img src="docs/demo.webp" width="900" alt="Демо: в каждом пространстве свои плитки, клик открывает новую вкладку, перетащенная вкладка становится плиткой"></p>
+
 <p align="center"><img src="docs/sidebar.png" width="300" alt="Плитки закладок в боковой панели Zen"></p>
 
 ## Зачем

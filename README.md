@@ -11,6 +11,8 @@
 
 <p align="center"><a href="README.ru.md">Русская версия</a></p>
 
+<p align="center"><img src="docs/demo.webp" width="900" alt="Demo: each space shows its own tiles, a click opens a new tab, a dragged tab becomes a tile"></p>
+
 <p align="center"><img src="docs/sidebar.png" width="300" alt="Bookmark tiles in the Zen sidebar"></p>
 
 ## Why
