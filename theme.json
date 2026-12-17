@@ -26,5 +26,5 @@
   "fork": [
     "zen"
   ],
-  "ai": "yes"
+  "ai": "partial"
 }
